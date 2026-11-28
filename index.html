@@ -55,6 +55,9 @@ input::placeholder{color:#8f9bbd}
 .item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .item .cover{width:56px;height:74px;font-size:11px}
 .item .cat{font-size:12px;color:var(--dusk);font-weight:500}
+.store{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:500;vertical-align:1px}
+.store.amz{background:#16306b;color:#cfe0ff}
+.store.ml{background:#4a4210;color:#fff1a8}
 .item h3{margin:1px 0 2px;font:500 16px/1.3 'Inter Tight',sans-serif}
 .item .by{margin:0;font-size:13px;color:#8f9bbd}
 .item .say{margin:6px 0 10px;font-size:14px;color:var(--mute)}
@@ -113,7 +116,7 @@ input::placeholder{color:#8f9bbd}
 
   <p class="sample">Lista de exemplo: troque pelos seus itens e links de afiliado.</p>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <p class="note">Alguns links são de afiliado: posso receber uma comissão, sem custo extra para você.</p>
+  <p class="note">Alguns links são de afiliado da Amazon e do Mercado Livre: posso receber uma comissão, sem custo extra para você.</p>
 </section>
 
 <aside class="soon">
@@ -132,29 +135,35 @@ input::placeholder{color:#8f9bbd}
 
 <script>
 {
-const A = 'https://www.amazon.com.br/s?k=';
+const STORES = {
+  amazon: {name:'Amazon', na:'na', search:'https://www.amazon.com.br/s?k=', enc:q => encodeURIComponent(q)},
+  ml: {name:'Mercado Livre', na:'no', search:'https://lista.mercadolivre.com.br/', enc:q => encodeURIComponent(q.trim().replace(/\s+/g,'-'))}
+};
 const items = [
-  {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Nick Mehta, Dan Steinman e Lincoln Murphy', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success nick mehta'},
-  {id:'esforco', cat:'Livros de CS', t:'The Effortless Experience', by:'Matthew Dixon, Nick Toman e Rick DeLisi', say:'Mostra por que reduzir o esforço do cliente retém mais do que encantar.', c:'#5b3a7a', q:'the effortless experience'},
-  {id:'jornada', cat:'Livros de CS', t:'Mapping Experiences', by:'James Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#3d4f7a', q:'mapping experiences kalbach'},
-  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados'},
-  {id:'estatistica', cat:'Dados e BI', t:'Estatística Prática para Cientistas de Dados', by:'Peter Bruce e Andrew Bruce', say:'O mínimo de estatística para analisar churn e NPS sem se enganar.', c:'#3a5f48', q:'estatistica pratica para cientistas de dados'},
-  {id:'cointel', cat:'IA', t:'Co-Intelligence', by:'Ethan Mollick', say:'Como trabalhar junto com a IA no dia a dia, com os pés no chão.', c:'#8a4a2f', q:'co-intelligence ethan mollick'},
-  {id:'preditivas', cat:'IA', t:'Máquinas Preditivas', by:'Agrawal, Gans e Goldfarb', say:'Ajuda a enxergar a IA como previsão barata, útil para antecipar churn.', c:'#6a3a2f', q:'maquinas preditivas'},
-  {id:'habitos', cat:'Desenvolvimento pessoal', t:'Hábitos Atômicos', by:'James Clear', say:'Pequenas melhorias diárias, o mesmo princípio de evoluir um time de CS.', c:'#5a4a2f', q:'habitos atomicos james clear'},
-  {id:'mindset', cat:'Desenvolvimento pessoal', t:'Mindset', by:'Carol S. Dweck', say:'A mentalidade de crescimento que eu busco em mim e no time.', c:'#4a3a5a', q:'mindset carol dweck'},
-  {id:'headset', cat:'Setup de trabalho', t:'Headset com microfone', by:'Para calls com clientes', say:'Áudio limpo nas reuniões passa mais segurança do que qualquer slide.', c:'#24345f', q:'headset com microfone usb'},
-  {id:'suporte', cat:'Setup de trabalho', t:'Suporte para notebook', by:'Ergonomia no home office', say:'Tela na altura dos olhos: menos dor nas costas no fim do dia.', c:'#24345f', q:'suporte notebook ergonomico'},
-  {id:'mouse', cat:'Setup de trabalho', t:'Mouse ergonômico sem fio', by:'Para longas horas no Power BI', say:'Quem passa o dia em planilhas e dashboards sente a diferença.', c:'#24345f', q:'mouse ergonomico sem fio'}
+  {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Nick Mehta, Dan Steinman e Lincoln Murphy', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success nick mehta', loja:'amazon'},
+  {id:'esforco', cat:'Livros de CS', t:'The Effortless Experience', by:'Matthew Dixon, Nick Toman e Rick DeLisi', say:'Mostra por que reduzir o esforço do cliente retém mais do que encantar.', c:'#5b3a7a', q:'the effortless experience', loja:'amazon'},
+  {id:'jornada', cat:'Livros de CS', t:'Mapping Experiences', by:'James Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#3d4f7a', q:'mapping experiences kalbach', loja:'amazon'},
+  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados', loja:'amazon'},
+  {id:'estatistica', cat:'Dados e BI', t:'Estatística Prática para Cientistas de Dados', by:'Peter Bruce e Andrew Bruce', say:'O mínimo de estatística para analisar churn e NPS sem se enganar.', c:'#3a5f48', q:'estatistica pratica para cientistas de dados', loja:'amazon'},
+  {id:'cointel', cat:'IA', t:'Co-Intelligence', by:'Ethan Mollick', say:'Como trabalhar junto com a IA no dia a dia, com os pés no chão.', c:'#8a4a2f', q:'co-intelligence ethan mollick', loja:'amazon'},
+  {id:'preditivas', cat:'IA', t:'Máquinas Preditivas', by:'Agrawal, Gans e Goldfarb', say:'Ajuda a enxergar a IA como previsão barata, útil para antecipar churn.', c:'#6a3a2f', q:'maquinas preditivas', loja:'amazon'},
+  {id:'habitos', cat:'Desenvolvimento pessoal', t:'Hábitos Atômicos', by:'James Clear', say:'Pequenas melhorias diárias, o mesmo princípio de evoluir um time de CS.', c:'#5a4a2f', q:'habitos atomicos james clear', loja:'amazon'},
+  {id:'mindset', cat:'Desenvolvimento pessoal', t:'Mindset', by:'Carol S. Dweck', say:'A mentalidade de crescimento que eu busco em mim e no time.', c:'#4a3a5a', q:'mindset carol dweck', loja:'amazon'},
+  {id:'headset', cat:'Setup de trabalho', t:'Headset com microfone', by:'Para calls com clientes', say:'Áudio limpo nas reuniões passa mais segurança do que qualquer slide.', c:'#24345f', q:'headset com microfone usb', loja:'ml'},
+  {id:'suporte', cat:'Setup de trabalho', t:'Suporte para notebook', by:'Ergonomia no home office', say:'Tela na altura dos olhos: menos dor nas costas no fim do dia.', c:'#24345f', q:'suporte notebook ergonomico', loja:'ml'},
+  {id:'mouse', cat:'Setup de trabalho', t:'Mouse ergonômico sem fio', by:'Para longas horas no Power BI', say:'Quem passa o dia em planilhas e dashboards sente a diferença.', c:'#24345f', q:'mouse ergonomico sem fio', loja:'ml'}
 ];
 const pickId = 'storytelling';
 const cats = ['Todos', ...new Set(items.map(i => i.cat))];
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const link = i => A + encodeURIComponent(i.q);
+const store = i => STORES[i.loja] || STORES.amazon;
+const link = i => i.url || (store(i).search + store(i).enc(i.q));
+const btn = i => `<a class="buy" href="${esc(link(i))}" rel="noopener sponsored">Ver ${store(i).na} ${esc(store(i).name)} <span aria-hidden="true">↗</span></a>`;
+const badge = i => `<span class="store ${i.loja === 'ml' ? 'ml' : 'amz'}">${esc(store(i).name)}</span>`;
 const cover = (i, cls='') => `<div class="cover ${cls}" style="background:${i.c}" aria-hidden="true">${esc(i.t.split(' ').slice(0,3).join(' '))}</div>`;
 
 const p = items.find(i => i.id === pickId);
-document.getElementById('pick').innerHTML = `${cover(p)}<div><div class="tag">Indicação da semana</div><h3>${esc(p.t)}</h3><p>${esc(p.say)}</p><a class="buy" href="${link(p)}" rel="noopener sponsored">Ver na Amazon <span aria-hidden="true">↗</span></a></div>`;
+document.getElementById('pick').innerHTML = `${cover(p)}<div><div class="tag">Indicação da semana</div><h3>${esc(p.t)}</h3><p>${esc(p.say)}</p>${btn(p)}</div>`;
 
 let cat = 'Todos';
 try { const s = localStorage.getItem('dk-cat'); if (cats.includes(s)) cat = s; } catch (e) {}
@@ -165,8 +174,8 @@ const grid = document.getElementById('grid');
 function render() {
   chips.innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const term = q.value.trim().toLowerCase();
-  const list = items.filter(i => (cat === 'Todos' || i.cat === cat) && (!term || (i.t + ' ' + i.by + ' ' + i.say + ' ' + i.cat).toLowerCase().includes(term)));
-  grid.innerHTML = list.length ? list.map(i => `<article class="item">${cover(i)}<div><div class="cat">${esc(i.cat)}</div><h3>${esc(i.t)}</h3><p class="by">${esc(i.by)}</p><p class="say">${esc(i.say)}</p><a class="buy" href="${link(i)}" rel="noopener sponsored">Ver na Amazon <span aria-hidden="true">↗</span></a></div></article>`).join('')
+  const list = items.filter(i => (cat === 'Todos' || i.cat === cat) && (!term || (i.t + ' ' + i.by + ' ' + i.say + ' ' + i.cat + ' ' + store(i).name).toLowerCase().includes(term)));
+  grid.innerHTML = list.length ? list.map(i => `<article class="item">${cover(i)}<div><div class="cat">${esc(i.cat)} ${badge(i)}</div><h3>${esc(i.t)}</h3><p class="by">${esc(i.by)}</p><p class="say">${esc(i.say)}</p>${btn(i)}</div></article>`).join('')
     : `<div class="empty">Nada encontrado para essa busca. Tente outra palavra ou veja todas as categorias.</div>`;
 }
 chips.addEventListener('click', e => {
