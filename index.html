@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Kock · Indicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, segura, de quem entende do assunto e indica com critério
+   IDEA: um painel de CS em azul-noite, a curva de retenção como assinatura e a estante do especialista
+   PICTURE: curva de retenção desenhada atrás do nome, depois a estante de indicações
+   COLOUR and TYPE: fundo azul-marinho escuro, branco, ciano e azul claro; Inter Tight 300 grande e Inter
+   LAYOUT: coluna única feita para o celular, apresentação curta e lojinha como corpo da página */
+:root{color-scheme:dark;--bg:#0a1128;--bg2:#121c3a;--line:#24345f;--ink:#fff;--mute:#b9c3dd;--rose:#4fc1c6;--dusk:#7aa2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.hero{position:relative;padding:40px 0 28px;text-align:center}
+.curve{position:absolute;inset:0 -20px auto;height:260px;width:calc(100% + 40px);pointer-events:none}
+.avatar{position:relative;width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:2px solid var(--rose);font:500 30px 'Inter Tight',sans-serif;color:var(--rose)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+h1{position:relative;margin:0;font:300 clamp(40px,11vw,52px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.role{position:relative;margin:10px 0 0;color:var(--rose);font-weight:500}
+.lead{position:relative;margin:18px auto 0;max-width:30em;color:var(--mute)}
+.bridge{position:relative;margin:28px auto 0;max-width:22em;font:500 clamp(20px,5.4vw,24px)/1.3 'Inter Tight',sans-serif;color:var(--ink);text-wrap:balance}
+.bridge span{color:var(--rose)}
+.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
+.facts li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:500 17px/1.2 'Inter Tight',sans-serif}
+.facts span{font-size:13px;color:var(--mute)}
+.facts .wide{grid-column:1/-1}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;min-height:52px;border-radius:14px;background:var(--rose);color:#0a1128;font-weight:500;text-decoration:none}
+.go:focus-visible,.chip:focus-visible,.buy:focus-visible,input:focus-visible,.foot a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.why{margin:8px 0 0;padding:20px;border-left:3px solid var(--dusk);border-radius:0;background:var(--bg2)}
+.why p{margin:0;color:var(--mute)}
+.why strong{color:var(--ink);font-weight:500}
+h2{margin:44px 0 6px;font:300 32px/1.1 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.sub{margin:0 0 18px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:18px;background:linear-gradient(135deg,#16306b,#121c3a);border:1px solid #2f4a8a}
+.pick .tag{font-size:13px;color:var(--rose);font-weight:500}
+.pick h3{margin:2px 0 4px;font:500 18px/1.25 'Inter Tight',sans-serif}
+.pick p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.cover{width:72px;height:96px;border-radius:6px;display:grid;place-items:center;font:500 13px/1.2 'Inter Tight',sans-serif;text-align:center;padding:6px;color:#fff}
+.tools{display:flex;flex-direction:column;gap:12px;margin:28px 0 16px}
+input{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif}
+input::placeholder{color:#8f9bbd}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.item .cover{width:56px;height:74px;font-size:11px}
+.item .cat{font-size:12px;color:var(--dusk);font-weight:500}
+.item h3{margin:1px 0 2px;font:500 16px/1.3 'Inter Tight',sans-serif}
+.item .by{margin:0;font-size:13px;color:#8f9bbd}
+.item .say{margin:6px 0 10px;font-size:14px;color:var(--mute)}
+.buy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--rose);color:var(--rose);font-size:14px;font-weight:500;text-decoration:none}
+.buy:hover{background:var(--rose);color:#0a1128}
+.empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.note{margin:14px 0 0;font-size:13px;color:#8f9bbd}
+.soon{margin:44px 0 0;padding:18px;border-radius:16px;border:1px dashed var(--line);display:flex;gap:12px;align-items:center}
+.soon p{margin:0;font-size:14px;color:var(--mute)}
+.soon b{color:var(--ink);font-weight:500}
+.foot{padding:36px 0 48px;text-align:center;font-size:14px;color:#8f9bbd}
+.foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;margin-bottom:16px}
+.sample{font-size:13px;color:var(--dusk);margin:0 0 12px}
+@media (prefers-reduced-motion:no-preference){.curve path.line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <svg class="curve" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc1c6" stop-opacity=".22"/><stop offset="1" stop-color="#4fc1c6" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 210 C60 200 90 150 140 140 S230 95 280 70 S360 40 400 30 L400 260 L0 260Z" fill="url(#fill)"/>
+    <path class="line" d="M0 210 C60 200 90 150 140 140 S230 95 280 70 S360 40 400 30" fill="none" stroke="#4fc1c6" stroke-width="2" stroke-opacity=".7"/>
+  </svg>
+  <div class="avatar" aria-hidden="true">DK</div>
+  <h1>Daniel Kock</h1>
+  <p class="role">Head de Customer Success · IA · Dados</p>
+  <p class="lead">Líder em Customer Success, apaixonado por pessoas, desenvolvimento pessoal e tecnologia. Combino estratégia, processos, dados e IA para reter clientes e crescer receita.</p>
+  <ul class="facts">
+    <li><b>Head de CS</b><span>lidero pessoas e times com foco na experiência do cliente</span></li>
+    <li><b>8+ anos</b><span>em vendas e gestão estratégica da base de clientes</span></li>
+    <li><b>Pós em IA e em CS e CX</b><span>IA aplicada a negócios e gestão de Customer Success e Experience</span></li>
+    <li><b>Retenção e receita</b><span>estratégias que reduzem o churn, aumentam o engajamento e geram receita</span></li>
+    <li class="wide"><b>Automação com IA e dados</b><span>IA e análise preditiva para antecipar necessidades e otimizar a jornada; dashboards em Power BI que transformam números em decisões estratégicas</span></li>
+  </ul>
+  <p class="bridge">Aqui estão os <span>livros e ferramentas</span> que uso nesse caminho.</p>
+  <a class="go" href="#indicacoes">Ver minhas indicações <span aria-hidden="true">↓</span></a>
+</header>
+
+<section class="why" aria-label="Como escolho as indicações">
+  <p><strong>Só indico o que usei ou li de verdade.</strong> Cada item tem uma linha com o motivo, para você decidir rápido se serve para você.</p>
+</section>
+
+<section id="indicacoes">
+  <h2>Minhas indicações</h2>
+  <p class="sub">Para quem trabalha com clientes e quer um CS mais analítico, com dados e IA a favor, sem esquecer das pessoas.</p>
+
+  <div class="pick" id="pick"></div>
+
+  <div class="tools">
+    <label for="q" class="sub" style="margin:0;position:absolute;left:-9999px">Buscar indicação</label>
+    <input id="q" type="search" placeholder="Buscar: jornada, Power BI, headset…" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+  </div>
+
+  <p class="sample">Lista de exemplo: troque pelos seus itens e links de afiliado.</p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="note">Alguns links são de afiliado: posso receber uma comissão, sem custo extra para você.</p>
+</section>
+
+<aside class="soon">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7aa2ff" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+  <p><b>Em breve:</b> mentoria e consultoria em CS com IA e dados.</p>
+</aside>
+
+<footer class="foot">
+  <a href="https://www.linkedin.com/in/daniel-kock/" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+    Conheça minha trajetória no LinkedIn
+  </a>
+  <div>Daniel Kock · Tubarão, SC</div>
+</footer>
+</main>
+
+<script>
+{
+const A = 'https://www.amazon.com.br/s?k=';
+const items = [
+  {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Nick Mehta, Dan Steinman e Lincoln Murphy', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success nick mehta'},
+  {id:'esforco', cat:'Livros de CS', t:'The Effortless Experience', by:'Matthew Dixon, Nick Toman e Rick DeLisi', say:'Mostra por que reduzir o esforço do cliente retém mais do que encantar.', c:'#5b3a7a', q:'the effortless experience'},
+  {id:'jornada', cat:'Livros de CS', t:'Mapping Experiences', by:'James Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#3d4f7a', q:'mapping experiences kalbach'},
+  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados'},
+  {id:'estatistica', cat:'Dados e BI', t:'Estatística Prática para Cientistas de Dados', by:'Peter Bruce e Andrew Bruce', say:'O mínimo de estatística para analisar churn e NPS sem se enganar.', c:'#3a5f48', q:'estatistica pratica para cientistas de dados'},
+  {id:'cointel', cat:'IA', t:'Co-Intelligence', by:'Ethan Mollick', say:'Como trabalhar junto com a IA no dia a dia, com os pés no chão.', c:'#8a4a2f', q:'co-intelligence ethan mollick'},
+  {id:'preditivas', cat:'IA', t:'Máquinas Preditivas', by:'Agrawal, Gans e Goldfarb', say:'Ajuda a enxergar a IA como previsão barata, útil para antecipar churn.', c:'#6a3a2f', q:'maquinas preditivas'},
+  {id:'habitos', cat:'Desenvolvimento pessoal', t:'Hábitos Atômicos', by:'James Clear', say:'Pequenas melhorias diárias, o mesmo princípio de evoluir um time de CS.', c:'#5a4a2f', q:'habitos atomicos james clear'},
+  {id:'mindset', cat:'Desenvolvimento pessoal', t:'Mindset', by:'Carol S. Dweck', say:'A mentalidade de crescimento que eu busco em mim e no time.', c:'#4a3a5a', q:'mindset carol dweck'},
+  {id:'headset', cat:'Setup de trabalho', t:'Headset com microfone', by:'Para calls com clientes', say:'Áudio limpo nas reuniões passa mais segurança do que qualquer slide.', c:'#24345f', q:'headset com microfone usb'},
+  {id:'suporte', cat:'Setup de trabalho', t:'Suporte para notebook', by:'Ergonomia no home office', say:'Tela na altura dos olhos: menos dor nas costas no fim do dia.', c:'#24345f', q:'suporte notebook ergonomico'},
+  {id:'mouse', cat:'Setup de trabalho', t:'Mouse ergonômico sem fio', by:'Para longas horas no Power BI', say:'Quem passa o dia em planilhas e dashboards sente a diferença.', c:'#24345f', q:'mouse ergonomico sem fio'}
+];
+const pickId = 'storytelling';
+const cats = ['Todos', ...new Set(items.map(i => i.cat))];
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const link = i => A + encodeURIComponent(i.q);
+const cover = (i, cls='') => `<div class="cover ${cls}" style="background:${i.c}" aria-hidden="true">${esc(i.t.split(' ').slice(0,3).join(' '))}</div>`;
+
+const p = items.find(i => i.id === pickId);
+document.getElementById('pick').innerHTML = `${cover(p)}<div><div class="tag">Indicação da semana</div><h3>${esc(p.t)}</h3><p>${esc(p.say)}</p><a class="buy" href="${link(p)}" rel="noopener sponsored">Ver na Amazon <span aria-hidden="true">↗</span></a></div>`;
+
+let cat = 'Todos';
+try { const s = localStorage.getItem('dk-cat'); if (cats.includes(s)) cat = s; } catch (e) {}
+const q = document.getElementById('q');
+const chips = document.getElementById('chips');
+const grid = document.getElementById('grid');
+
+function render() {
+  chips.innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const term = q.value.trim().toLowerCase();
+  const list = items.filter(i => (cat === 'Todos' || i.cat === cat) && (!term || (i.t + ' ' + i.by + ' ' + i.say + ' ' + i.cat).toLowerCase().includes(term)));
+  grid.innerHTML = list.length ? list.map(i => `<article class="item">${cover(i)}<div><div class="cat">${esc(i.cat)}</div><h3>${esc(i.t)}</h3><p class="by">${esc(i.by)}</p><p class="say">${esc(i.say)}</p><a class="buy" href="${link(i)}" rel="noopener sponsored">Ver na Amazon <span aria-hidden="true">↗</span></a></div></article>`).join('')
+    : `<div class="empty">Nada encontrado para essa busca. Tente outra palavra ou veja todas as categorias.</div>`;
+}
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  cat = b.dataset.c;
+  try { localStorage.setItem('dk-cat', cat); } catch (e) {}
+  render();
+});
+q.addEventListener('input', render);
+render();
+}
+</script>
+</body>
+</html>
