@@ -113,13 +113,12 @@ input::placeholder{color:#8f9bbd}
 
   <div class="tools">
     <label for="q" class="sub" style="margin:0;position:absolute;left:-9999px">Buscar indicação</label>
-    <input id="q" type="search" placeholder="Buscar: jornada, Power BI, headset…" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar: NPS, jornada, dados…" autocomplete="off">
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
   </div>
 
-  <p class="sample">Lista de exemplo: troque pelos seus itens e links de afiliado.</p>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <p class="note">Alguns links são de afiliado da Amazon e do Mercado Livre: posso receber uma comissão, sem custo extra para você.</p>
+  <p class="note">Os links são de afiliado do Mercado Livre: posso receber uma comissão, sem custo extra para você.</p>
 </section>
 
 <footer class="foot">
@@ -142,18 +141,13 @@ const STORES = {
   ml: {name:'Mercado Livre', na:'no', search:'https://lista.mercadolivre.com.br/', enc:q => encodeURIComponent(q.trim().replace(/\s+/g,'-'))}
 };
 const items = [
-  {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Nick Mehta, Dan Steinman e Lincoln Murphy', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success nick mehta', loja:'amazon'},
-  {id:'esforco', cat:'Livros de CS', t:'The Effortless Experience', by:'Matthew Dixon, Nick Toman e Rick DeLisi', say:'Mostra por que reduzir o esforço do cliente retém mais do que encantar.', c:'#5b3a7a', q:'the effortless experience', loja:'amazon'},
-  {id:'jornada', cat:'Livros de CS', t:'Mapping Experiences', by:'James Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#3d4f7a', q:'mapping experiences kalbach', loja:'amazon'},
-  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados', loja:'ml', url:'https://meli.la/26GCbEE', img:'https://http2.mlstatic.com/D_Q_NP_2X_854323-MLU75135129121_032024-V.jpg'},
-  {id:'estatistica', cat:'Dados e BI', t:'Estatística Prática para Cientistas de Dados', by:'Peter Bruce e Andrew Bruce', say:'O mínimo de estatística para analisar churn e NPS sem se enganar.', c:'#3a5f48', q:'estatistica pratica para cientistas de dados', loja:'amazon'},
-  {id:'cointel', cat:'IA', t:'Co-Intelligence', by:'Ethan Mollick', say:'Como trabalhar junto com a IA no dia a dia, com os pés no chão.', c:'#8a4a2f', q:'co-intelligence ethan mollick', loja:'amazon'},
-  {id:'preditivas', cat:'IA', t:'Máquinas Preditivas', by:'Agrawal, Gans e Goldfarb', say:'Ajuda a enxergar a IA como previsão barata, útil para antecipar churn.', c:'#6a3a2f', q:'maquinas preditivas', loja:'amazon'},
-  {id:'habitos', cat:'Desenvolvimento pessoal', t:'Hábitos Atômicos', by:'James Clear', say:'Pequenas melhorias diárias, o mesmo princípio de evoluir um time de CS.', c:'#5a4a2f', q:'habitos atomicos james clear', loja:'amazon'},
-  {id:'mindset', cat:'Desenvolvimento pessoal', t:'Mindset', by:'Carol S. Dweck', say:'A mentalidade de crescimento que eu busco em mim e no time.', c:'#4a3a5a', q:'mindset carol dweck', loja:'amazon'},
-  {id:'headset', cat:'Setup de trabalho', t:'Headset com microfone', by:'Para calls com clientes', say:'Áudio limpo nas reuniões passa mais segurança do que qualquer slide.', c:'#24345f', q:'headset com microfone usb', loja:'ml'},
-  {id:'suporte', cat:'Setup de trabalho', t:'Suporte para notebook', by:'Ergonomia no home office', say:'Tela na altura dos olhos: menos dor nas costas no fim do dia.', c:'#24345f', q:'suporte notebook ergonomico', loja:'ml'},
-  {id:'mouse', cat:'Setup de trabalho', t:'Mouse ergonômico sem fio', by:'Para longas horas no Power BI', say:'Quem passa o dia em planilhas e dashboards sente a diferença.', c:'#24345f', q:'mouse ergonomico sem fio', loja:'ml'}
+  {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Dan Steinman, Lincoln Murphy e Nick Mehta', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success', loja:'ml', url:'https://meli.la/26VSu1B', img:'https://http2.mlstatic.com/D_Q_NP_2X_808183-MLA113421178877_062026-V.webp'},
+  {id:'cs-digital', cat:'Livros de CS', t:'Customer Success Digital', by:'Nick Mehta e equipe Gainsight', say:'Como escalar o CS com tecnologia e automação sem perder a proximidade.', c:'#5b3a7a', q:'customer success digital', loja:'ml', url:'https://meli.la/1eiimrA', img:'https://http2.mlstatic.com/D_Q_NP_2X_895343-MLA111391971034_052026-V.webp'},
+  {id:'pergunta', cat:'Livros de CX', t:'A Pergunta Definitiva 2.0', by:'Fred Reichheld e Rob Markey', say:'O livro do NPS: como medir lealdade e transformar isso em crescimento.', c:'#3d4f7a', q:'a pergunta definitiva 2.0', loja:'ml', url:'https://meli.la/1Sv7rq8', img:'https://http2.mlstatic.com/D_Q_NP_2X_969269-MLU50420547914_062022-V.webp'},
+  {id:'jornada', cat:'Livros de CX', t:'Mapeamento de Experiência', by:'Jim Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#2f5a7a', q:'mapeamento de experiencia kalbach', loja:'ml', url:'https://meli.la/2VW2qGh', img:'https://http2.mlstatic.com/D_Q_NP_2X_809089-MLU50699535985_072022-V.webp'},
+  {id:'madruga', cat:'Livros de CX', t:'Gestão do Relacionamento e Customer Experience', by:'Roberto Madruga', say:'Referência brasileira em relacionamento e experiência do cliente.', c:'#3a5f48', q:'gestao do relacionamento e customer experience madruga', loja:'ml', url:'https://meli.la/1uC67n1', img:'https://http2.mlstatic.com/D_Q_NP_2X_898954-MLU50454564929_062022-V.webp'},
+  {id:'disney', cat:'Livros de CX', t:'Os Segredos da Disney para Encantar e Fidelizar seus Clientes', by:'Encantamento e fidelização', say:'Como a Disney transforma cada contato em experiência, e o que dá para levar para o CS.', c:'#6a3a2f', q:'os segredos da disney para encantar e fidelizar', loja:'ml', url:'https://meli.la/2c2Bskx', img:'https://http2.mlstatic.com/D_Q_NP_2X_868677-MLU50455361942_062022-V.webp'},
+  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados', loja:'ml', url:'https://meli.la/26GCbEE', img:'https://http2.mlstatic.com/D_Q_NP_2X_854323-MLU75135129121_032024-V.jpg'}
 ];
 const pickId = 'storytelling';
 const cats = ['Todos', ...new Set(items.map(i => i.cat))];
