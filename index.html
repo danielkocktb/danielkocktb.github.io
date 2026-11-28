@@ -45,7 +45,9 @@ h2{margin:44px 0 6px;font:300 32px/1.1 'Inter Tight',sans-serif;letter-spacing:-
 .pick .tag{font-size:13px;color:var(--rose);font-weight:500}
 .pick h3{margin:2px 0 4px;font:500 18px/1.25 'Inter Tight',sans-serif}
 .pick p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.cover{width:72px;height:96px;border-radius:6px;display:grid;place-items:center;font:500 13px/1.2 'Inter Tight',sans-serif;text-align:center;padding:6px;color:#fff}
+.cover{position:relative;overflow:hidden;width:72px;height:96px;border-radius:6px;display:grid;place-items:center;font:500 13px/1.2 'Inter Tight',sans-serif;text-align:center;padding:6px;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.cover.has-img{background:#fff!important;color:transparent}
 .tools{display:flex;flex-direction:column;gap:12px;margin:28px 0 16px}
 input{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif}
 input::placeholder{color:#8f9bbd}
@@ -143,7 +145,7 @@ const items = [
   {id:'cs-livro', cat:'Livros de CS', t:'Customer Success', by:'Nick Mehta, Dan Steinman e Lincoln Murphy', say:'A base para entender CS como estratégia de receita, não só de atendimento.', c:'#7a2f52', q:'customer success nick mehta', loja:'amazon'},
   {id:'esforco', cat:'Livros de CS', t:'The Effortless Experience', by:'Matthew Dixon, Nick Toman e Rick DeLisi', say:'Mostra por que reduzir o esforço do cliente retém mais do que encantar.', c:'#5b3a7a', q:'the effortless experience', loja:'amazon'},
   {id:'jornada', cat:'Livros de CS', t:'Mapping Experiences', by:'James Kalbach', say:'Para mapear a jornada real do cliente antes de pensar em ferramenta.', c:'#3d4f7a', q:'mapping experiences kalbach', loja:'amazon'},
-  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados', loja:'ml', url:'https://meli.la/26GCbEE'},
+  {id:'storytelling', cat:'Dados e BI', t:'Storytelling com Dados', by:'Cole Nussbaumer Knaflic', say:'Ensina a transformar um dashboard em decisão. Mudou meus relatórios.', c:'#2f6b6b', q:'storytelling com dados', loja:'ml', url:'https://meli.la/26GCbEE', img:'https://http2.mlstatic.com/D_Q_NP_2X_854323-MLU75135129121_032024-V.jpg'},
   {id:'estatistica', cat:'Dados e BI', t:'Estatística Prática para Cientistas de Dados', by:'Peter Bruce e Andrew Bruce', say:'O mínimo de estatística para analisar churn e NPS sem se enganar.', c:'#3a5f48', q:'estatistica pratica para cientistas de dados', loja:'amazon'},
   {id:'cointel', cat:'IA', t:'Co-Intelligence', by:'Ethan Mollick', say:'Como trabalhar junto com a IA no dia a dia, com os pés no chão.', c:'#8a4a2f', q:'co-intelligence ethan mollick', loja:'amazon'},
   {id:'preditivas', cat:'IA', t:'Máquinas Preditivas', by:'Agrawal, Gans e Goldfarb', say:'Ajuda a enxergar a IA como previsão barata, útil para antecipar churn.', c:'#6a3a2f', q:'maquinas preditivas', loja:'amazon'},
@@ -160,7 +162,7 @@ const store = i => STORES[i.loja] || STORES.amazon;
 const link = i => i.url || (store(i).search + store(i).enc(i.q));
 const btn = i => `<a class="buy" href="${esc(link(i))}" rel="noopener sponsored">Ver ${store(i).na} ${esc(store(i).name)} <span aria-hidden="true">↗</span></a>`;
 const badge = i => `<span class="store ${i.loja === 'ml' ? 'ml' : 'amz'}">${esc(store(i).name)}</span>`;
-const cover = (i, cls='') => `<div class="cover ${cls}" style="background:${i.c}" aria-hidden="true">${esc(i.t.split(' ').slice(0,3).join(' '))}</div>`;
+const cover = (i, cls='') => `<div class="cover ${cls}${i.img ? ' has-img' : ''}" style="background:${i.c}" aria-hidden="true">${esc(i.t.split(' ').slice(0,3).join(' '))}${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</div>`;
 
 const p = items.find(i => i.id === pickId);
 document.getElementById('pick').innerHTML = `${cover(p)}<div><div class="tag">Indicação da semana</div><h3>${esc(p.t)}</h3><p>${esc(p.say)}</p>${btn(p)}</div>`;
